@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.sqlite3
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+.env
+.env.local
+
+# Private reference files (not part of submission repo)
+handbook.txt
+handbook.html
+saasquatch.html
+
+# Personal submission answers (not part of the public repo)
+submission/
+*.tsbuildinfo
