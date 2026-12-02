@@ -11,7 +11,7 @@ PROJECT_ROOT = BASE_DIR.parent
 class Settings(BaseSettings):
     """Runtime settings supporting SQLite locally and PostgreSQL/Redis in production."""
 
-    app_name: str = "DealScout AI — Lead Verification & Intelligence"
+    app_name: str = "SaaSquatch Leads SmartVerify API"
     app_version: str = "1.0.0"
     database_url: str = f"sqlite:///{(BASE_DIR / 'dealscout.db').as_posix()}"
     redis_url: str | None = None

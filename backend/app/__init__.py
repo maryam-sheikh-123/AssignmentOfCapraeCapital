@@ -1,1 +1,1 @@
-"""DealScout AI backend package."""
+"""SaaSquatch Leads SmartVerify backend package."""

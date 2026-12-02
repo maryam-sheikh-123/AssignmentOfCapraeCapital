@@ -46,7 +46,7 @@ ANALYTICS_MARKERS = (
 
 IGNORED_EMAIL_DOMAINS = ("sentry.io", "example.com", "wixpress.com", "w3.org")
 
-BOT_USER_AGENT = "DealScoutBot"
+BOT_USER_AGENT = "SmartVerifyBot"
 SUBPAGE_KEYWORDS = ("contact", "about", "team", "leadership")
 FALLBACK_SUBPAGES = ("/contact", "/about")
 MAX_SUBPAGES = 2
@@ -96,7 +96,9 @@ def classify_email_type(email: str | None) -> str:
     if not email or not validate_email_syntax(email):
         return "none"
     local = email.strip().split("@", 1)[0].lower()
-    return "role" if local in ROLE_MAILBOXES else "direct"
+    # Catch compound shared inboxes such as customer.service@ or sales-team@ as well.
+    tokens = [t for t in re.split(r"[._+-]", local) if t]
+    return "role" if local in ROLE_MAILBOXES or any(t in ROLE_MAILBOXES for t in tokens) else "direct"
 
 
 def pick_best_email(emails: list[str]) -> str | None:
